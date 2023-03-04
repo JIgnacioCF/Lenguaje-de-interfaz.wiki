@@ -26,28 +26,82 @@ Desventajas:
 Como en cualquier otro lenguaje de programación, hay ocasiones en las que es necesario hacer que el programa no siga una secuencia lineal, sino que repita varias veces una misma instrucción o bloque de instrucciones antes de continuar con el resto del programa, es para esto que se utilizan los ciclos.
 Existen 5 tipos de ciclos predefinidos en ensamblador, aunque también se pueden crear ciclos personalizados, teniendo en cuenta los siguientes
 
-### 1. LOOP: 
-Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
+1. LOOP: Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
 
-### 2. LOOPE: 
-Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de uno ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
+2. LOOPE: Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de uno ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
 
-### 3. LOOPNE: 
-Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo, esta es la operación contraria a loope.
+3. LOOPNE: Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo, esta es la operación contraria a loope.
 
-### 4. LOOPZ: 
-Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de uno ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
+4. LOOPZ: Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de uno ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo.
 
-### 5. LOOPNZ: 
-Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo, esta es la operación contraria a loopz.
+5. LOOPNZ: Esta función decrementa el valor del registro contador CX, si el valor contenido en CX es cero y ZF es diferente de cero ejecuta la siguiente instrucción, en caso contrario transfiere el control a la ubicación definida por la etiqueta utilizada al momento de declarar el ciclo, esta es la operación contraria a loopz.
 
-## 2.3 Captura basica de cadenas.
-Dentro del lenguaje ensamblador no existe el tipo de dato cadena (string en otros lenguajes), por lo que para utilizarla es necesario tratar a las cadenas como un conjunto de caracteres reservados bajo el nombre de una sola variable.
+## 2.3 Captura básica de cadenas.
+Dentro del lenguaje ensamblador no existe el tipo de dato cadena (String en otros lenguajes), por lo que para utilizarla es necesario tratar a las cadenas como un conjunto de caracteres reservados bajo el nombre de una sola variable.
 El lenguaje ensamblador cuenta con instrucciones que por su naturaleza sirven para el manejo de cadenas, estas son:
 * MOVSB: Mueve un byte desde una localidad de memoria hasta otra.
 * MOVSW: Mueve una palabra desde una localidad de memoria hasta otra.
 * LODSB: Carga en la parte baja del registro acumulador (AL) el valor de la localidad de memoria determinada por DS:SI.
 * LODSW: Carga en el registro acumulador (AX) el valor de la localidad de memoria determinada por DS:SI.
+
+## 2.4 Comparación y Prueba
+![image](https://user-images.githubusercontent.com/111895507/222908205-d700aec8-d035-4133-8fa7-958a68b8f9ca.png)
+
+La instrucción CMP pro lo común es utilizada para comparar dos campos de datos, uno de los cuales están contenidos en un registro. El formato general para CMP es: 
+`| [etiqueta:] | CMP | {registro/memoria}, {registro/memoria/inmediato} |`
+Cuando se combinan con un prefijo REP y una longitud en el CX, de manera sucesiva CMPS puede comparar cadenas de cualquier longitud. Así mismo, CMPS proporciona una comparación alfanumérica, esto es, una comparación de acuerdo a con los valores ASCII. Algunas derivaciones de CMPS son las siguientes:
+* `CMPSB` Compara bytes
+* `CMPSD` Compara palabras dobles
+* `CMPSW` Compara palabras
+
+## 2.5 Saltos
+La mayoría de los programas constan de varios ciclos en los que una serie de pasos se repite hasta alcanzar un requisito específico y varias pruebas para 
+determinar qué acción se realiza de entre varias posibles.
+Una instrucción usada comúnmente para la transferencia de control es la instrucción `JMP (jump, salto, bifurcación)`. Un salto es incondicional, ya que la operación transfiere el control bajo cualquier circunstancia. También JMP vacía el resultado de la instrucción previamente procesada; por lo que, un programa con muchas operaciones de salto puede perder velocidad de procesamiento.
+ La distancia debe ser un salto corto, desde -128 hasta +127 bytes. Para una operación que exceda este límite, el ensamblador envía un mensaje como "salto relativo fuera de rango".
+
+## 2.6 Ciclos Condicionales
+![image](https://user-images.githubusercontent.com/111895507/222916571-df260c79-f62c-4832-99b2-ef38ba62362d.png)
+
+ Los programas en lenguaje ensamblador utilizan instrucciones condicionales para implementar instrucciones de alto nivel, tales como las instrucciones IF y los ciclos. Cada una de las instrucciones condicionales implica una posible transferencia de control (salto) hacia una dirección de memoria distinta.
+
+Así mismo, el programa se bifurca si se cumple cierta condición. Puede combinarse una amplia variedad de instrucciones de transferencia condicional para crear estructuras lógicas condicionales. La CPU interpreta las condiciones de verdadero/falso de acuerdo con el contenido de los registros CX y Flags. Por ejemplo: 
+* mov al, 0: Asigna el valor cero al registro al.
+* ciclo: Etiqueta a la que se hará referencia para el ciclo condicional.
+* INC al: Aumenta en 1 el valor del registro al.
+* CMP al, bl : Comparación entre el valor almacenado en al y el almacenado en bl.
+* JL ciclo: Instrucción que indica que el flujo del programa continuara desde la ubicación de la etiqueta ciclo si el valor de al es menor al de bl.
+
+##2.7 Incremento y Decremento.
+![image](https://user-images.githubusercontent.com/111895507/222916195-c1766516-c1cd-419b-bd96-b887dadec981.png)
+
+Son las instrucciones más básicas a la hora de hacer operaciones con registros: 
+`INC` incrementa el valor de un registro, o de cualquier posición en memoria en una unidad. 
+`DEC` decrementa el valor de un registro, o de cualquier posición en memoria en una unidad.
+Por ejemplo:
+`Instrucción INC`
+INC AX -> Incrementa en uno el valor de AX
+`Instrucción DEC`
+DEC AX -> Decremento AX, le resta uno.
+
+## 2.8 Captura de cadenas con formato.
+El capturar cadenas con formato permite el movimiento, comparación o búsqueda rápida entre bloques de datos, las instrucciones son las siguientes:
+* `MOVC`: Esta instrucción permite transferir un carácter de una cadena.
+* `MOVW`: Esta instrucción permite transferir una palabra de una cadena.
+* `CMPC`: Este comando es utilizado para comparar un carácter de una cadena.
+* `CMPW`: Esta instrucción es utilizada para comparar una palabra de una cadena.
+* `SCAC`: Esta instrucción permite buscar un carácter de una cadena.
+* `SCAW`: Esta instrucción se utiliza para buscar una palabra de una cadena.
+* `LODC`: Esta instrucción permite cargar un carácter de una cadena.
+* `LODW`: Esta instrucción es utilizada para cargar una palabra de una cadena.
+* `STOC`: Esta instrucción permite guardar un carácter de una cadena.
+* `STOW`: Esta instrucción es utilizada para guardar  una palabra de una cadena.
+
+
+
+
+
+
 
 
 
