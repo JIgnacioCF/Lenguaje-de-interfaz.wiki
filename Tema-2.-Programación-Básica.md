@@ -73,16 +73,15 @@ Así mismo, el programa se bifurca si se cumple cierta condición. Puede combina
 * JL ciclo: Instrucción que indica que el flujo del programa continuara desde la ubicación de la etiqueta ciclo si el valor de al es menor al de bl.
 
 ##2.7 Incremento y Decremento.
+
 ![image](https://user-images.githubusercontent.com/111895507/222916195-c1766516-c1cd-419b-bd96-b887dadec981.png)
 
 Son las instrucciones más básicas a la hora de hacer operaciones con registros: 
-`INC` incrementa el valor de un registro, o de cualquier posición en memoria en una unidad. 
-`DEC` decrementa el valor de un registro, o de cualquier posición en memoria en una unidad.
+* `INC` incrementa el valor de un registro, o de cualquier posición en memoria en una unidad. 
+* `DEC` decrementa el valor de un registro, o de cualquier posición en memoria en una unidad.
 Por ejemplo:
-`Instrucción INC`
-INC AX -> Incrementa en uno el valor de AX
-`Instrucción DEC`
-DEC AX -> Decremento AX, le resta uno.
+* `Instrucción INC` INC AX -> Incrementa en uno el valor de AX
+* `Instrucción DEC` DEC AX -> Decremento AX, le resta uno.
 
 ## 2.8 Captura de cadenas con formato.
 El capturar cadenas con formato permite el movimiento, comparación o búsqueda rápida entre bloques de datos, las instrucciones son las siguientes:
@@ -100,26 +99,37 @@ El capturar cadenas con formato permite el movimiento, comparación o búsqueda 
 ## 2.9 Instrucciones Aritméticas.
 ![image](https://user-images.githubusercontent.com/111895507/222923538-fa83772c-b990-4baa-9dc5-f3e89a43742e.png)
 
-`ADC` **Adición con acarreo** Lleva a cabo la suma de dos operandos y suma uno al resultado en caso de que la bandera CF esté activada, esto es, en caso de que exista acarreo. El resultado se guarda en el operando destino.
-`ADD` **Adición de los operandos** Suma los dos operandos y guarda el resultado en el operando destino.
-`DIV` **División sin signo** El divisor puede ser un byte o palabra y es el operando que se le da a la instrucción. Si el divisor es de 8 bits se toma como dividendo el registro de 16 bits AX y si el divisor es de 16 bits se tomara como dividendo el registro par DX:AX, tomando como palabra alta DX y como baja AX. Si el divisor fue un byte el cociente se almacena en el registro AL y el residuo en AH, sí fue una palabra el cociente se guarda en AX y el residuo en DX.
-`IDIV` **División con signo** Consiste básicamente en lo mismo que la instrucción DIV, solo que esta última realiza la operación con signo.
-`MUL` **Multiplicación sin signo** El ensamblador asume que el multiplicando será del mismo tamaño que el del multiplicador, por lo tanto multiplica el valor almacenado en el registro que se le da como operando por el que se encuentre contenido en AH si el multiplicador es de 8 bits o por AX si el multiplicador es de 16 bits. 
-`IMUL` **Multiplicación de dos enteros con signo** Este comando hace lo mismo que el anterior, solo que si toma en cuenta los signos de las cantidades que se multiplican. Los resultados se guardan en los mismos registros que en la instrucción MUL.
-`SBB` **Substracción con acarreo** Esta instrucción resta los operandos y resta uno al resultado si CF está activada. El operando fuente siempre se resta del destino. Este tipo de substracción se utiliza cuando se trabaja con cantidades de 32 bits.
-`SUB` **Substracción** Resta el operando fuente del destino.
+* `ADC` **Adición con acarreo** Lleva a cabo la suma de dos operandos y suma uno al resultado en caso de que la bandera CF esté activada, esto es, en caso de que exista acarreo. El resultado se guarda en el operando destino.
+* `ADD` **Adición de los operandos** Suma los dos operandos y guarda el resultado en el operando destino.
+* `DIV` **División sin signo** El divisor puede ser un byte o palabra y es el operando que se le da a la instrucción. Si el divisor es de 8 bits se toma como dividendo el registro de 16 bits AX y si el divisor es de 16 bits se tomara como dividendo el registro par DX:AX, tomando como palabra alta DX y como baja AX. Si el divisor fue un byte el cociente se almacena en el registro AL y el residuo en AH, sí fue una palabra el cociente se guarda en AX y el residuo en DX.
+* `IDIV` **División con signo** Consiste básicamente en lo mismo que la instrucción DIV, solo que esta última realiza la operación con signo.
+* `MUL` **Multiplicación sin signo** El ensamblador asume que el multiplicando será del mismo tamaño que el del multiplicador, por lo tanto multiplica el valor almacenado en el registro que se le da como operando por el que se encuentre contenido en AH si el multiplicador es de 8 bits o por AX si el multiplicador es de 16 bits.
+* `IMUL` **Multiplicación de dos enteros con signo** Este comando hace lo mismo que el anterior, solo que si toma en cuenta los signos de las cantidades que se multiplican. Los resultados se guardan en los mismos registros que en la instrucción MUL.
+* `SBB` **Substracción con acarreo** Esta instrucción resta los operandos y resta uno al resultado si CF está activada. El operando fuente siempre se resta del destino. Este tipo de substracción se utiliza cuando se trabaja con cantidades de 32 bits.
+* `SUB` **Substracción** Resta el operando fuente del destino.
 
 ## 2.10 Manipulación de la pila.
 ![image](https://user-images.githubusercontent.com/111895507/222923887-035091e1-3584-45a7-9022-475cca215015.png)
 
 La pila es un grupo de localidades de memoria que se reservan para contar con un espacio de almacenamiento temporal cuando el programa se está ejecutando. La pila es una estructura de datos del tipo LIFO (Last In First Out), esto quiere decir que el último dato que es introducido en ella, es el primero que saldrá al sacar datos de la pila.
 Para la manipulación de la pila ensamblador cuenta con dos instrucciones especificas, las cuales son las siguientes:
-`Push`: Esta instrucción permite almacenar el contenido del operando dentro de la última posición de la pila, por ejemplo: 
-`Push ax` -> El valor contenido en ax es almacenado en el último espacio de la pila.
-`Pop`: Esta instrucción toma el último dato almacenado en la pila y lo carga al operando, por ejemplo:
-`Pop bx` El valor contenido en el último espacio de la pila se almacena en el registro
-sin embargo pueden haber
 
+### Push
+Esta instrucción permite almacenar el contenido del operando dentro de la última posición de la pila, por ejemplo: 
+`Push ax` -> El valor contenido en ax es almacenado en el último espacio de la pila.
+
+### Pop
+Esta instrucción toma el último dato almacenado en la pila y lo carga al operando, por ejemplo:
+`Pop bx` -> El valor contenido en el último espacio de la pila se almacena en el registro.
+
+## Bibliografía.
+* De Claudiomanzanero, V. T. L. E. (2017, 10 noviembre). Unidad 2: Programación Básica 2.1.- Ensamblador (y ligador) a utilizar. WordPress.com. https://lenguajesdeinterfaz.wordpress.com/2017/11/10/unidad-2-programacion-basica-2-1-ensamblador-y-ligador-a-utilizar/
+* 2.3 Ciclos numéricos. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-3-ciclos-numericos/
+* L. (2020, 17 marzo). 2.3 Captura básica de cadenas. https://leonelalfaroalfaro18.blogspot.com/2020/03/23-captura-basica-de-cadenas.html
+* Instituto Tecnológico de Piedras Negras. (2013, 9 diciembre). Unidad II: Programación básica. itpn.mx. http://itpn.mx/recursosisc/6semestre/lenguajesdeinterfaz/Unidad%20II.pdf
+* 2.7 Ciclos condicionales. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-7-ciclos-condicionales/
+* Pereira, Y. (2020, 17 marzo). 2.8 Captura de cadenas con formato. https://yulizetpereira.blogspot.com/2020/03/28-captura-de-cadenas-con-formato.html
+* D. (2020a, mayo 1). 2.10 Manipulación de la pila. https://lenguajesdeinterfazimdd.blogspot.com/2020/04/210-manipulacion-de-la-pila.html
 
 
 
