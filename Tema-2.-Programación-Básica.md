@@ -174,7 +174,7 @@ Hay dos formas diferentes de utilizar archivos en ensamblador, la primera y más
 
 `FCB` (File Control Block): Permite tener un gran número de archivos abiertos  y crear volúmenes en dispositivos de almacenamiento. Por ejemplo:
 
-*` mov ah, 0FH` Servicio para abrir un archivo.
+* `mov ah, 0FH` Servicio para abrir un archivo.
 
 * `mov dx, OFFSET Archivo` Se carga la dirección del archivo a dx, ‘Archivo’ es una variable que contiene la dirección del archivo al que se desea acceder.
 
