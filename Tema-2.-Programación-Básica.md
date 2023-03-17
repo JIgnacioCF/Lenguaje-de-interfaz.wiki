@@ -112,7 +112,7 @@ El capturar cadenas con formato permite el movimiento, comparación o búsqueda 
 ![image](https://user-images.githubusercontent.com/111895507/222923887-035091e1-3584-45a7-9022-475cca215015.png)
 
 La pila es un grupo de localidades de memoria que se reservan para contar con un espacio de almacenamiento temporal cuando el programa se está ejecutando. La pila es una estructura de datos del tipo LIFO (Last In First Out), esto quiere decir que el último dato que es introducido en ella, es el primero que saldrá al sacar datos de la pila.
-Para la manipulación de la pila ensamblador cuenta con dos instrucciones especificas, las cuales son las siguientes:
+Para la manipulación de la pila ensamblador cuenta con dos instrucciones específicas, las cuales son las siguientes:
 
 ### Push
 Esta instrucción permite almacenar el contenido del operando dentro de la última posición de la pila, por ejemplo: 
@@ -122,6 +122,73 @@ Esta instrucción permite almacenar el contenido del operando dentro de la últi
 Esta instrucción toma el último dato almacenado en la pila y lo carga al operando, por ejemplo:
 `Pop bx` -> El valor contenido en el último espacio de la pila se almacena en el registro.
 
+## 2.11 Obtención de cadena con representación decimal.
+![image](https://user-images.githubusercontent.com/111895507/225833815-2be45805-9142-4862-a075-987e92a021c7.png)
+
+En las computadoras el formato natural para la aritmética es el binario. La representación del número decimal 1; 527 en los tres formatos decimales:
+* ASCII 31 35 32 37 (cuatro bytes)
+* BCD desempaquetado 01 05 02 07 (cuatro bytes)
+* BCD empaquetado 15 27 (dos bytes)
+El procesador realiza aritmética en valores ASCII y BCD un dígito a la vez. Ya que los datos son ingresados desde un teclado signican que están en formato ASCII, la representación en memoria de un número decimal ingresado tal como 1234 es 31323334H. Pero realizar aritmetica sobre tal número implica un tratamiento especial. Las instrucciones AAA y AAS realizan aritmética de manera directa sobre números ASCCI
+
+## 2.12 Instrucciones Lógicas.
+![image](https://user-images.githubusercontent.com/111895507/225825909-0ba8d2f2-cbf0-4a5a-8c5f-afb0e87c0cb5.png)
+
+Ensamblador cuenta con un grupo de cuatro instrucciones lógicas a nivel de bit, las cuales con excepción de la primera requieren de dos operandos, estas son las siguientes:
+* NOT: La instrucción NOT o negación requiere un solo operando y su función es cambiar el estado de los bits del mismo, es decir, cambiar los ceros por unos y los unos por ceros.
+* AND: Esta instrucción también conocida como producto lógico requiere de dos operandos y su valor será igual a uno cuando los bits que se comparen ambos sean uno.
+* OR: La instrucción OR también conocida como suma lógica requiere de dos operandos y su valor será uno si alguno de los bits que compara es uno.
+* XOR: La instrucción XOR o suma lógica exclusiva requiere dos operandos, los cuales se comparan y el resultado obtenido es uno cuando uno de los bits es uno y el otro cero.
+
+## 2.13 Desplazamiento y rotación.
+![image](https://user-images.githubusercontent.com/111895507/225832341-81feb7f9-f032-4c15-a785-b0746c0aa72f.png)
+
+Las instrucciones de desplazamiento son cuatro: `shl` `shr` `sar` y `sal`; y su objetivo es desplazar los bits de un operando un determinado número de posiciones a la izquierda o a la derecha. 
+
+Las instrucciones de rotación, que son parte de la capacidad lógica de la computadora, pueden realizar las siguientes acciones:
+1. Hacer referencia a un byte o a una palabra.
+2. Hacer referencia a un registro o a memoria.
+3. Realizar rotación a la derecha o a la izquierda. El bit que es desplazado fuera llena el espacio vacante en la memoria o registro y también se copia en la bandera de acarreo.
+4. Realizar rotación hasta 8 bits en un byte, 16 bits en una palabra y 32 bits en una palabra doble.
+5. Realizar rotación lógica (sin signo) o aritmética (con signo).
+
+
+
+
+## 2.14 Obtención de una cadena con la representación hexadecimal.
+![image](https://user-images.githubusercontent.com/111895507/225827375-742e45fe-3580-401a-bc86-a5958d73f444.png)
+
+Obtención de una cadena con la representación hexadecimal La conversión entre numeración binaria y hexadecimal es sencilla. Lo primero que se hace para una conversión de un número binario a hexadecimal es dividirlo en grupos de 4 bits, empezando de derecha a izquierda. En caso de que el último grupo (el que quede más a la izquierda) sea menor de 4 bits se rellenan los faltantes con ceros. 
+
+## 2.15 Captura y almacenamiento de datos numéricos.
+![image](https://user-images.githubusercontent.com/111895507/225828207-974ea306-e856-4b0a-8504-1dd9d40fb480.png)
+
+Las variables numéricas son muy útiles en ensamblador de la misma forma que en otros lenguajes de programación, ya que permiten al programador hacer operaciones aritméticas con datos que se desconocen al momento de la compilación.
+
+La utilización de datos numéricos es similar a la de cadenas, con la diferencia de que en vez de declarar las variables como db, se declaran como dw, lo cual significa que son variables numéricas.
+
+## 2.16 Operaciones básicas sobre archivos de disco.
+![image](https://user-images.githubusercontent.com/111895507/225829734-0ddaec88-e71a-4b01-86f8-f224e071d243.png)
+
+Hay dos formas diferentes de utilizar archivos en ensamblador, la primera y más antigua es mediante bloques de control de archivo o FCB por sus siglas en inglés y la segunda es mediante handles o canales de comunicación.
+
+`FCB` (File Control Block): Permite tener un gran número de archivos abiertos  y crear volúmenes en dispositivos de almacenamiento. Por ejemplo:
+*` mov ah, 0FH` Servicio para abrir un archivo.
+
+* `mov dx, OFFSET Archivo` Se carga la dirección del archivo a dx, ‘Archivo’ es una variable que contiene la dirección del archivo al que se desea acceder.
+
+* `Int 21h ` Se llama la interrupción 21h, la cual ejecutara el servicio 0FH.
+
+`Handles`: Permite un manejo de errores más simple, utiliza la estructura de directorio del sistema operativo y es más sencillo para el programador. por ejemplo:
+* `3CH` Crea un nuevo archivo.
+
+* `40H` Escribe sobre un archivo existente.
+
+* `3EH` Cierra un archivo que se encuentre abierto.
+
+
+
+
 ## Bibliografía.
 * De Claudiomanzanero, V. T. L. E. (2017, 10 noviembre). Unidad 2: Programación Básica 2.1.- Ensamblador (y ligador) a utilizar. WordPress.com. https://lenguajesdeinterfaz.wordpress.com/2017/11/10/unidad-2-programacion-basica-2-1-ensamblador-y-ligador-a-utilizar/
 * 2.3 Ciclos numéricos. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-3-ciclos-numericos/
@@ -130,6 +197,13 @@ Esta instrucción toma el último dato almacenado en la pila y lo carga al opera
 * 2.7 Ciclos condicionales. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-7-ciclos-condicionales/
 * Pereira, Y. (2020, 17 marzo). 2.8 Captura de cadenas con formato. https://yulizetpereira.blogspot.com/2020/03/28-captura-de-cadenas-con-formato.html
 * D. (2020a, mayo 1). 2.10 Manipulación de la pila. https://lenguajesdeinterfazimdd.blogspot.com/2020/04/210-manipulacion-de-la-pila.html
+* 2.13 Instrucciones lógicas. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-13-instrucciones-logicas/
+* 2.15 Obtención de una cadena con la representación hexadecimal. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-15-obtencion-de-una-cadena-con-la-representacion-hexadecimal/
+* 2.16 Captura y almacenamiento de datos numéricos. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-16-captura-y-almacenamiento-de-datos-numericos/
+* 2.17 Operaciones básicas sobre archivos. (2018, 12 noviembre). Lenguajes de interfaz. https://ittlenguajesdeinterfaz.wordpress.com/2-17-operaciones-basicas-sobre-archivos/
+* De Claudiomanzanero, V. T. L. E. (2017b, noviembre 27). 2.13 DESPLAZAMIENTO Y ROTACIÓN. WordPress.com. https://lenguajesdeinterfaz.wordpress.com/2017/11/27/2-13-desplazamiento-y-rotacion/
+* Gutiérrez, G. V. (s. f.). UNIDAD 2. prezi.com. https://prezi.com/y5nr_na4vfjr/unidad-2/?frame=6acbc479aefa224df4510ebfd12e154e13c7d295
+
 
 
 
