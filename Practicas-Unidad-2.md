@@ -1,3 +1,101 @@
+
+
+
+## Practica Rotación a la izquierda
+### Resumen
+En esta práctica se muestra cómo se utiliza el comando `rol` para hacer la rotación de datos hacia la izquierda.
+### Objetivo
+Aprender cómo funciona el rotación a la izquierda y que esto sea mostrado en pantalla.
+
+### Introducción
+ROL desplaza todos los bits de una posición hacia la izquierda. 
+
+### Metodología
+![Screenshot from 2023-03-18 12-26-10](https://user-images.githubusercontent.com/111895507/226138021-0cedf119-abbc-4736-bfbb-a444df689d2e.png)
+![Screenshot from 2023-03-18 12-26-39](https://user-images.githubusercontent.com/111895507/226138031-79ded540-63cf-485e-9951-540514b931a8.png)
+
+* en la línea 2 se indica un salto de línea.
+* en la línea 12 se le indica un movimiento de 128 bits
+* en la línea 13 se le indica que va a rotar hacia la izquierda con `rol`
+* se va a desplazar a la izquierda de 1 bit.
+* de la línea 18 a la 22 se guarda el resultado.
+* de la línea 24 a la 28 se imprime a pantalla
+* de la línea 30 a la 32 se indica al sistema el término del programa 
+
+### Resultados
+![Screenshot from 2023-03-18 12-23-37](https://user-images.githubusercontent.com/111895507/226139126-33dbd58e-9386-44db-8648-4e353aaa99d6.png)
+
+Como resultado final obtuvimos el numero 1 en pantalla por el desplazamiento que hace.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+me queda claro cómo funciona la rotación a la izquierda sin embargo, no termino de comprender en que se podría aplicar en base al funcionamiento de un aplicación a un sistema verdadero.
+
+
+## Practica Desplazamiento a la izquierda
+### Resumen
+En esta práctica se muestra cómo se utiliza el comando `shl` para desplazar datos a la izquierda
+### Objetivo
+Aprender cómo funciona el desplazamiento de información a la izquierda y que esto sea mostrado en pantalla.
+
+### Introducción
+Utilice SHL para desplazar el operando de la izquierda, que es siempre tratado como sin signo. El número de bits a desplazar viene dado por el operando de la derecha, interpretado como un valor entero entre 0 y 32.
+
+### Metodología
+![Screenshot from 2023-03-18 12-25-54](https://user-images.githubusercontent.com/111895507/226136968-7617cc5b-fc22-47cd-af6d-f4c62d137dfd.png)
+
+* en la línea 2 se va a guardar en la variable resultado de un bit.
+* en la línea 9 se le indica que se va a desplazar hacia la derecha con `shl`
+* se va a desplazar a la derecha 1 bit.
+* en la línea 11 se convierte a código ASCII con 48 y se guarda el resultado.
+* de la linea 14 a 18 sirve para imprimir el resultado.
+* de la línea 20 a 22 sirve para terminar el programa.
+
+### Resultados
+![Screenshot from 2023-03-18 12-15-33](https://user-images.githubusercontent.com/111895507/226137034-46f84c74-b995-4b6c-87ec-4f449f2921fe.png)
+
+Como resultado final obtuvimos el numero 4 en pantalla por el desplazamiento que hace.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+me queda claro cómo funciona el desplazamiento a la izquierda sin embargo, no termino de comprender en que se podría aplicar en base al funcionamiento de un aplicación a un sistema verdadero.
+
+
+## Practica Desplazamiento a la derecha
+### Resumen
+En esta práctica se muestra cómo se utiliza el comando `shr` para desplazar datos a la derecha
+### Objetivo
+Aprender cómo funciona el desplazamiento de información a la derecha y que esto sea mostrado en pantalla.
+
+### Introducción
+Utilice SHR para desplazar el operando de la derecha, que es siempre tratado como sin signo. El número de bits a desplazar viene dado por el operando de la derecha, interpretado como un valor entero entre 0 y 32.
+
+### Metodología
+![Screenshot from 2023-03-18 12-25-54](https://user-images.githubusercontent.com/111895507/226135162-f3f74f38-2d57-48d4-9e8d-10da61c41eff.png)
+
+* en la linea 2 se va a guardar en la variable resultado de un bit.
+* en la linea 9 se le indica que se va a desplazar hacia la derecha con `shr`
+* se va a desplzar a la izquierda 1 bit.
+* en la linea 11 se convierte a código ASCII con 48 y se guarda el resultado.
+* de la linea 14 a 18 sirve para imprimir el resultado.
+* de la línea 20 a 22 sirve para terminar el programa.
+
+### Resultados
+![Screenshot from 2023-03-18 12-16-40](https://user-images.githubusercontent.com/111895507/226136173-2f3d3459-8ab8-4422-b6f0-b77faf9d8ba4.png)
+
+Como resultado final obtuvimos el numero 1 en pantalla por el desplazamiento que hace.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+me queda claro cómo funciona el desplazamiento a la derecha  sin embargo, no termino de comprender en que se podría aplicar en base al funcionamiento de un aplicación a un sistema verdadero.
+
+
 ## Practica InputUser
 ### Resumen
 En esta practica se muestra como el usuario ingresa datos al sistema y son mostrados a pantalla.
