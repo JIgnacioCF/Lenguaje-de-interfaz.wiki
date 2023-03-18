@@ -70,27 +70,29 @@ En esta práctica se muestra cómo funciona un salto condicional en ensamblador.
 Demostrar cómo funciona un salto cuando cumple con cierta característica.
 
 ### Introducción
-los saltos condicionales en ensamblador tienen la función especifica de realizar el salto siempre y cuando se cumpla con una instrucción especifica, de lo contrario ignora el salto y sigue leyendo la estructura del programa.
+los saltos condicionales en ensamblador tienen la función específica de realizar el salto siempre y cuando se cumpla con una instrucción especifica, de lo contrario ignora el salto y sigue leyendo la estructura del programa.
 
 ### Metodología
 ![Screenshot from 2023-03-17 13-42-39](https://user-images.githubusercontent.com/111895507/226081146-0e059fdb-d55b-4c29-9000-fcb9c674628b.png)
 ![Screenshot from 2023-03-17 13-42-48](https://user-images.githubusercontent.com/111895507/226081149-ecb251c9-f163-41d6-8467-d38b2cefcde9.png)
 
-* en la línea 3 el símbolo $ se utiliza porque es nativo de ensamblador y este determina donde se encuentra el mensaje dentro del arreglo.
-* en la linea 14 se establece la etiqueta `jmp` que junto con la `etiqueta2` nos dice que una vez que el programa este leyendo linea a linea se va a saltar directamente a la `etiqueta2` sin tomar en cuenta  lo que haya en la `etiqueta1`.
-* una vez que salta a la `etiqueta2` manda llamar el mensaje que contiene el mensaje2 y hace una llamada al sistema para mostrarlo a pantalla.
-* en las lineas 32 a la 34 le dice al sistema que termine el programa.
+* en la línea 14 se va a guardar el resultado del dividendo.
+* en la línea 15 sirve para que no deje basura
+* en la línea 16 se le indica el divisor.
+* en la línea 18 se utiliza el `cmp` que servirá para comparar con un cero.
+* en la línea 19se va a ir a la etiqueta `je`(Jump Equal) en caso9 de que sea cero.
+* Por último, hace interrupciones al sistema para imprimir el mensaje y después terminar el proceso.
 
 ### Resultados
 ![Screenshot from 2023-03-17 13-44-14](https://user-images.githubusercontent.com/111895507/226081174-0d7f9057-cd60-4602-845b-e160ef30a5ac.png)
 
-Como resultado final obtuvimos que el sistema brinque inmediatamente a la `etiqueta2` y que muestre el mensaje que se le asigno al `mensaje2` que era "Etiqueta 2"
+Como resultado final obtuvimos que el sistema muestre el resultado "2" puesto que se le está indicando que realice la división de 4 / 2 por lo que imprimirá 2 como resultado.
 
 ### Análisis
-Analizando el funcionamiento de esta práctica puedo ver que los saltos deben utilizarse lógicamente para que cumplan con su función, de otra manera pueden ciclarse ocasionando inconsistencias.
+Se comento en clase que hay varios saltos condicionales en ensamblador y que cada uno de ellos tiene funciones diferentes que pueden ajustarse a lo que deseamos programar.
 
 ### Conclusiones
-me queda claro cómo funcionan los saltos y cuando es necesario utilizarlos y como es que deben de ser estructurados para que funcionen de acuerdo a nuestras necesidades.
+Me queda claro cómo funciona el salto condicional je, me gustaría conocer los demás, saber cómo aplicarlos y en qué momento puedo usarlos, sin embargo, siento que si son algo complejos puesto se deben trabajar de manera precisa.
 
 
 
