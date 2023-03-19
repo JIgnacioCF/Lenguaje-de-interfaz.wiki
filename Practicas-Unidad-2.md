@@ -1,4 +1,124 @@
+## Practica SUMA
+### Resumen
+En esta práctica se muestra cómo  se realiza la suma de dos digitos menores a 10 en ensamblador.
+### Objetivo
+Aprender a realizar una operacion basica como la suma de dos digitos y mostrar el resultado en pantalla.
 
+### Introducción
+En ensamblador, la suma es una operación aritmética que permite sumar dos valores y obtener el resultado. 
+
+### Metodología
+![Screenshot from 2023-03-18 18-12-10](https://user-images.githubusercontent.com/111895507/226147169-5d07b52a-b41e-4e92-ab92-188d0da49b9b.png)
+
+* en la línea 2 se declara la variable que almacenara el resultado.
+* en la línea 11 suma todo lo que existe en eax y ebx y se guarda en eax.
+* la línea 12 se convierte todo a código ASCCI
+en la línea 18 se tiene la dirección de la variable que contiene al resultado.
+* de la línea 23 a 25 se manda llamar al sistema para terminar.
+
+### Resultados
+![Screenshot from 2023-03-18 18-07-33](https://user-images.githubusercontent.com/111895507/226147309-5982dabf-5341-4662-abeb-2545c96e3e46.png)
+
+Como resultado final obtuvimos la suma de 2 + 3 como resultado nos da en pantalla un 5.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+si queremos que funcione con números de dos dígitos o más el código debe de modificarse y por ende debemos de investigar el numero correspondiente a la conversión ASCCI.
+
+
+## Practica RESTA
+### Resumen
+En esta práctica se muestra cómo  se realiza la resta de dos dígitos menores a 10 en ensamblador.
+### Objetivo
+Aprender a realizar una operación básica como la resta de dos dígitos y mostrar el resultado en pantalla.
+
+### Introducción
+En ensamblador, la resta es una operación aritmética que permite restar dos valores y obtener el resultado. 
+
+### Metodología
+![Screenshot from 2023-03-18 18-12-19](https://user-images.githubusercontent.com/111895507/226147530-4884a5ed-2182-4c60-80b4-ad2d575975f9.png)
+
+* en la línea 2 se declara la variable que almacenara el resultado.
+* en la línea 11 resta todo lo que existe en eax y ebx y se guarda en eax.
+* la línea 12 se convierte todo a código ASCII
+en la línea 18 se tiene la dirección de la variable que contiene al resultado.
+* de la línea 23 a 25 se manda llamar al sistema para terminar.
+
+### Resultados
+![Screenshot from 2023-03-18 18-08-11](https://user-images.githubusercontent.com/111895507/226147581-3ead181f-6ae7-4de2-a108-eb61f2c90f9e.png)
+
+Como resultado final obtuvimos la resta de  8 - 1 que como resultado nos da en pantalla un 7.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+si queremos que funcione con números de dos dígitos o más el código debe de modificarse y por ende debemos de investigar el numero correspondiente a la conversión ASCII de igual forma si queremos que funcione con dígitos negativos.
+
+
+## Practica MULTIPLICACION
+### Resumen
+En esta práctica se muestra cómo  se realiza la multiplicación de dos dígitos en ensamblador.
+### Objetivo
+Aprender a realizar una operación básica como la multiplicación de dos dígitos y mostrar el resultado en pantalla.
+
+### Introducción
+En ensamblador, la suma es una operación aritmética que permite multiplicar dos valores y obtener el resultado. 
+
+### Metodología
+![Screenshot from 2023-03-18 18-12-30](https://user-images.githubusercontent.com/111895507/226147875-5c9b221f-8994-4c8a-8a18-47336254c83b.png)
+
+* en la línea 2 se declara la variable que almacenara el resultado.
+* en la línea 11 se multiplica todo lo que existe en eax y ebx y se guarda en eax.
+* la línea 13 se convierte todo a código ASCII
+en la línea 18 se tiene la dirección de la variable que contiene al resultado.
+* de la línea 22 a 24 se manda llamar al sistema para terminar.
+
+### Resultados
+![Screenshot from 2023-03-18 19-07-00](https://user-images.githubusercontent.com/111895507/226148341-d91f24fd-7bdc-4c7d-bd3f-c3494b6c7188.png)
+
+Como resultado final obtuvimos la multiplicación de 3 * 2 que como resultado nos da en pantalla un 6.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+si queremos que funcione con números de dos dígitos o más el código debe de modificarse y por ende debemos de investigar el numero correspondiente a la conversión ASCCI.
+
+
+## Practica DIVISION
+### Resumen
+En esta práctica se muestra cómo  se realiza la división de dos dígitos en ensamblador.
+### Objetivo
+Aprender a realizar una operación básica como la división de dos dígitos y mostrar el resultado en pantalla.
+
+### Introducción
+En ensamblador, la división es una operación aritmética que permite dividir dos valores y obtener el resultado. 
+
+### Metodología
+![Screenshot from 2023-03-18 18-12-41](https://user-images.githubusercontent.com/111895507/226147964-a60de97c-6ea5-4815-80a4-515f05170700.png)
+
+* en la línea 2 se declara la variable que almacenara el resultado.
+en la línea 8 se almacena el primer valor
+en la línea 9 se borra el registro
+en la línea 10 se almacena el segundo valor
+* en la línea 12 se divide todo lo que existe en eax y ebx y se guarda en eax.
+* la línea 14 se convierte todo a código ASCII
+* de la línea 18 a la 22 se imprime el resultado en la terminal
+* de la línea 25 a 27 se manda llamar al sistema para terminar.
+
+### Resultados
+![Screenshot from 2023-03-18 18-11-37](https://user-images.githubusercontent.com/111895507/226148383-caf47f41-d2a0-4687-a4c3-96ebf748981c.png)
+
+Como resultado final obtuvimos la división de 8 / 2 que como resultado nos da en pantalla un 4.
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+si queremos que funcione con números de dos dígitos o más el código debe de modificarse y por ende debemos de investigar el numero correspondiente a la conversión ASCCI.
 
 
 ## Practica Rotación a la izquierda
@@ -98,10 +218,10 @@ me queda claro cómo funciona el desplazamiento a la derecha  sin embargo, no te
 
 ## Practica InputUser
 ### Resumen
-En esta practica se muestra como el usuario ingresa datos al sistema y son mostrados a pantalla.
+En esta práctica se muestra como el usuario ingresa datos al sistema y son mostrados a pantalla.
 
 ### Objetivo
-configurar nuestro sistema operativo para poder conocer y trabajar con ensamblador.
+crear una práctica que nos permita interactuar entre el usuario y el sistema.
 
 ### Introducción
 El motivo de esta práctica es comprender como el usuario puede ingresar datos en el sistema y que estos mismo sean mostrados en pantalla cuando el usuario así lo requiera.
