@@ -1,8 +1,44 @@
+## Explicación HOLA MUNDO
+### Resumen
+En esta práctica se pretende explicar cómo está estructurado línea a línea un programa que manda un mensaje a pantalla. 
+### Objetivo
+Imprimir un mensaje a pantalla y explicar como funciona.
+
+### Introducción
+La impresión de mensajes en pantalla en ensamblador es una forma común de proporcionar información al usuario mientras se ejecuta un programa. Esto es especialmente útil en programas que no tienen una interfaz gráfica de usuario o que se ejecutan en sistemas sin una pantalla gráfica, como servidores o sistemas embebidos.
+
+### Metodología
+![Screenshot from 2023-03-18 19-26-50](https://user-images.githubusercontent.com/111895507/226149105-c4987bad-10bf-4eb1-a976-889c170934fb.png)
+* en la línea 2 definimos el mensaje que queremos imprimir en la pantalla.
+* en la línea 7 se manda llamar a la función que imprime la cadena de caracteres en pantalla
+* en la línea 9  `mov` nos sirve para guardar el mensaje que se va a imprimir en pantalla.
+* en la línea 10 describe el archivo que se va a almacenar
+* en la línea 11  `msg` nos sirve como la dirección  de la cadena que se va a imprimir.
+* en la línea 12 el `número 11` nos sirve para saber la longitud de la cadena.
+* la línea 13 el `0x80` manda a llamar al sistema o lo interrumpe para imprimir el mensaje
+* después se manda llamar a la función que termina el programa en el siguiente bloque
+* en la línea 15 es el código de la función "salir" del sistema
+* la línea 16 sirve como código de salida del programa.
+* en la línea 17 el `0x80` manda llamar al sistema para terminar el programa.
+
+
+### Resultados
+![Screenshot from 2023-03-18 19-35-07](https://user-images.githubusercontent.com/111895507/226149122-d7afb840-616a-4f48-9d52-2ff2b7527da6.png)
+
+como resultado tenemos el mensaje en pantalla de "Hola mundo".
+
+### Análisis
+analizando el sistema creo que todo salió correctamente de acuerdo al objetivo de la práctica.
+
+### Conclusiones
+creo que me fue un poco más fácil comprender para que sirven las etiquetas y como se mueven los registros en el programa para poder imprimir un mensaje, creo que esto servirá más adelante para las futuras prácticas.
+
+
 ## Practica SUMA
 ### Resumen
-En esta práctica se muestra cómo  se realiza la suma de dos digitos menores a 10 en ensamblador.
+En esta práctica se muestra cómo  se realiza la suma de dos dígitos menores a 10 en ensamblador.
 ### Objetivo
-Aprender a realizar una operacion basica como la suma de dos digitos y mostrar el resultado en pantalla.
+Aprender a realizar una operación básica como la suma de dos dígitos y mostrar el resultado en pantalla.
 
 ### Introducción
 En ensamblador, la suma es una operación aritmética que permite sumar dos valores y obtener el resultado. 
