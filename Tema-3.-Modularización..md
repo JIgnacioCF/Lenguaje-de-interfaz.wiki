@@ -28,3 +28,26 @@ La instrucción `call` Llama a un procedimiento, Sintaxis: `call etiqueta`. `nom
 Regresa de un procedimiento, Sintaxis: `ret`
 Si el procedimiento del que se va a regresar se encuentra en el mismo segmento en el que se encuentra su llamada, la instrucción **ret** extrae de la pila el desplazamiento de la siguiente instrucción después de la llamada al procedimiento, el cual fue insertado en la pila por la llamada al procedimiento y lo carga en el registro apuntador.
 
+## 3.2 Macros
+![image](https://user-images.githubusercontent.com/111895507/236008593-eff11392-42df-497b-98e9-0b6ea9d50688.png)
+
+Una macro es un símbolo definido por el usuario el cual contiene un conjunto de instrucciones para, una vez que se tenga definida, podamos utilizarla en nuestro programa. Cada vez que se llama una macro en un programa, el ensamblador, en lugar de la llamada a la macro, copia y pega el código real de la misma.
+
+Si se define una macro sin parámetros de entrada se le llama simplemente con su nombre, como si fuera una nueva instrucción de ensamblador. Cuando una macro recibe parámetros, éstos se le pasan al momento de llamarla separados por coma. Se utilizan las directivas `MACRO`, `ENDM` y `LOCAL`. La estructura para definir una macro es la siguiente:
+
+* Nombre Macro **MACRO** parámetro_1, parámetro_2,… 
+* **LOCAL** Etiqueta_interna_1, Etiqueta_Interna_2,…
+* *** Conjunto de instrucciones de la función *** 
+* **ENDM**
+
+### Ventajas y Desventajas
+Ventajas:
+* Menor posibilidad de cometer errores por repetición.
+* Mayor flexibilidad en la programación al permitir el uso de parámetros.
+* Código fuente más compacto.
+* Al ser más pequeño el código fuente, también es más fácil de leer por otros.
+
+Desventajas:
+* El código ejecutable se vuelve más grande con cada llamada a la macro.
+* Las macros deben ser bien planeadas para evitar la redundancia de código.
+
