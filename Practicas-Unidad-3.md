@@ -38,7 +38,7 @@ Creo que fue demasiado entendible cómo funciona un if en ensamblador y cómo po
 
 ## Practica FOR
 ### Resumen
-En esta práctica se muestra cómo funciona un ciclo for en ensamblador en donde se hara uso de la funcion `loop` y asi mismo se le indicara donde es que debe de terminar el ciclo para que se guarde en un contador y este se muestre a pantalla.
+En esta práctica se muestra cómo funciona un ciclo for en ensamblador en donde se hará uso de la función `loop` y así mismo se le indicara donde es que debe de terminar el ciclo para que se guarde en un contador y este se muestre a pantalla.
 
 ### Objetivo
 Aprender a realizar una expresión condicional FOR en ensamblador.
@@ -72,3 +72,75 @@ se cumplió satisfactoriamente con el objetivo de la práctica, cabe señalar qu
 
 ### Conclusiones
 Esta práctica aunque fue un ejemplo sencillo si está en lo personal un poco confusa ya que debo de tener bien en claro en que me puede servir y si es que me va a servir para algo que quiera desarrollar. ahorita por ser un caso sencillo es entendible en su mayoría pero si aumentamos la complejidad puede que se me dificulte entenderlo.
+
+## Practica Procedimiento
+### Resumen
+En esta práctica se muestra cómo se utiliza un procedimiento y como es que se manda llamar dependiendo de la tarea que se esté realizando.
+
+### Objetivo
+Aprender a utilizar un procedimiento en ensamblador.
+
+### Introducción
+En ensamblador, un procedimiento es un conjunto de instrucciones que realizan una tarea específica y que se puede llamar desde diferentes partes del programa . Los procedimientos son comúnmente utilizados para evitar la repetición de código y mejorar la modularidad del programa.
+
+### Metodología
+![procedimiento](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/fc9c1282-2a7a-4831-822c-c0e6a8e02b5e)
+
+* De la línea 2 a la 5 estamos declarando los mensajes que vamos a utilizar para mostrar en pantalla tal cual lo hemos hecho anteriores veces. 
+* En la línea 8 declaramos nuestro procedimiento con la etiqueta `imprime`.
+* En las línea 9 y 10 mandamos imprimir a pantalla.
+* En la línea 11 mandamos la interrupción al sistema.
+* En la línea 12 la función `ret` nos permite regresar a la línea donde se llame el procedimiento.
+* En la línea 14 declaramos nuestra variable global.
+* En la línea 17 cargamos nuestro mensaje.
+* En la línea 18 cargamos el valor de su longitud.
+* En la línea 19 mandamos llamar nuestro procedimiento imprime el cual se brinca hasta el procedimiento, ejecuta el cuerpo del procedimiento y se regresa a la línea después de donde se manda llamar al registro.
+* De la línea 20 a la 22 se manda llamar la interrupción al sistema para finalizar.
+  
+
+### Resultados
+![Screenshot from 2023-05-17 06-36-44](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/9118a68a-4b6f-4ba5-a151-6d2ec3d779fe)
+
+como resultado final obtenemos en pantalla el mensaje "Mensaje 1" que se está mando llamar en la línea 19 con la etiqueta `call imprime`
+
+### Análisis
+Siempre que se termine el cuerpo del procedimiento se debe de llamar a la función `ret` que nos permite regresar a la línea donde fue llamado el procedimiento ya que si no lo mandamos llamar este nos marcara error.
+
+### Conclusiones
+Creo que fue demasiado entendible cómo funciona un procedimiento en ensamblador, así mismo me queda claro que podemos hacer más simple nuestro código utilizando un procedimiento así nos evitamos de estar repitiendo líneas de código y en su lugar mandar llamar nuestro procedimiento.
+
+
+## Practica Macro
+### Resumen
+En esta práctica se muestra cómo se utiliza una macro y como es que se manda a llamar dentro del sistema para facilitar y reducir el código en nuestro programa.
+
+### Objetivo
+Aprender a utilizar una macro en ensamblador.
+
+### Introducción
+Las macros son una herramienta útil para reducir la cantidad de código que se tiene que escribir y mejorar la legibilidad y mantenibilidad de los programas en lenguaje ensamblador. Además, las macros pueden aceptar parámetros, lo que les permite ser más flexibles y reutilizables en diferentes contextos.
+
+### Metodología
+![macro](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/bb7d9b3e-aeff-40aa-90cf-0679f883b482)
+
+* En la línea 1 cargamos nuestra macro con el nombre `imprime`
+* En las líneas 2 y 3 cargamos los mensajes para imprimir a pantalla. 
+* En las líneas 4 y 5 se carga el número del parámetro que se va a utilizar.
+* En la línea 6 mandamos llamar la interrupción del sistema para imprimir, esto dentro del cuerpo de la macro.
+* En la línea 7 utilizamos el `endmacro` para decirle al programa que se ha terminado el cuerpo de nuestra macro.
+* Dentro de nuestra `section .data` de la línea 10 a la 13 declaramos los mensajes que se van a mostrar en pantalla así como la longitud de cada uno de los mensajes.
+* Dentro de nuestra `section .text` declaramos nuestra variable global.
+* En la línea 19 mandamos llamar a nuestra macro con el nombre que le dimos, en este caso "imprime" junto con los dos parámetros que ocupamos que en este caso será lo que este cargado en `msg1` así como su longitud.
+* para finalizar el programa de la línea 21 a la 23 mandamos la interrupción final al sistema.
+
+### Resultados
+![Screenshot from 2023-05-17 06-36-04](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/3935d1a4-e9fa-41c3-9132-2d2549604a6a)
+
+como resultado final obtenemos en pantalla el mensaje "Mensaje 1" puesto que en la línea 19 le estamos diciendo que va a imprimir lo que se encuentre cargado en `msg1` así como la longitud del mismo.
+
+### Análisis
+En esta ocasión, la macro nos sirve para no estar repitiendo la misma estructura de imprimir lo que está en nuestras variables, de esta manera solo se manda llamar a la etiqueta de nuestra macro junto con los dos parámetros que necesitemos para imprimir a pantalla.
+Así mismo, la macro siempre debe cargarse antes de las secciones, por ello, es recomendable codificarlos fuera de la estructura de nuestro programa.
+
+### Conclusiones
+Creo que fue demasiado entendible cómo podemos utilizar una macro en su forma más sencilla. si bien podemos darle un uso más estructurado a una macro me queda claro que a diferencia de un procedimiento la macro puede ser de mayor utilidad cuando requerimos reducir el tamaño de nuestro código cuando se tiene un bloque de código más grande que se repite. 
