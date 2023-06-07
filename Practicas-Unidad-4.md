@@ -9,7 +9,7 @@ Realizar impresiones de texto en la pantalla dando formato de color así como po
 Las macros son una herramienta útil para reducir la cantidad de código que se tiene que escribir y mejorar la legibilidad y mantenibilidad de los programas en lenguaje ensamblador. Además, las macros pueden aceptar parámetros, lo que les permite ser más flexibles y reutilizables en diferentes contextos.
 
 ### Metodología
-![macro](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/bb7d9b3e-aeff-40aa-90cf-0679f883b482)
+![code-snapshot](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/49352fdc-688a-4202-8102-5f1e616e92e8)
 
 * En la línea 1 cargamos nuestra macro con el nombre `imprime`
 * En las líneas 2 y 3 cargamos los mensajes para imprimir a pantalla. 
@@ -22,7 +22,7 @@ Las macros son una herramienta útil para reducir la cantidad de código que se 
 * para finalizar el programa de la línea 21 a la 23 mandamos la interrupción final al sistema.
 
 ### Resultados
-![Screenshot from 2023-05-17 06-36-04](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/3935d1a4-e9fa-41c3-9132-2d2549604a6a)
+![Screenshot from 2023-06-06 20-23-25](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/70592765-4de2-4d90-93ee-b99a3fc9c99b)
 
 como resultado final obtenemos en pantalla el mensaje "Mensaje 1" puesto que en la línea 19 le estamos diciendo que va a imprimir lo que se encuentre cargado en `msg1` así como la longitud del mismo.
 
@@ -32,3 +32,5 @@ Así mismo, la macro siempre debe cargarse antes de las secciones, por ello, es 
 
 ### Conclusiones
 Creo que fue demasiado entendible cómo podemos utilizar una macro en su forma más sencilla. si bien podemos darle un uso más estructurado a una macro me queda claro que a diferencia de un procedimiento la macro puede ser de mayor utilidad cuando requerimos reducir el tamaño de nuestro código cuando se tiene un bloque de código más grande que se repite. 
+
+
