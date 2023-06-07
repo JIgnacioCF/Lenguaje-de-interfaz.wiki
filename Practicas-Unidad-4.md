@@ -6,31 +6,32 @@ En esta práctica se muestra cómo se utilizan bloques de código que hacen que 
 Realizar impresiones de texto en la pantalla dando formato de color así como poner la posición en que se va a imprimir el texto.
 
 ### Introducción
-Las macros son una herramienta útil para reducir la cantidad de código que se tiene que escribir y mejorar la legibilidad y mantenibilidad de los programas en lenguaje ensamblador. Además, las macros pueden aceptar parámetros, lo que les permite ser más flexibles y reutilizables en diferentes contextos.
+En resumen, dar formato personalizado en ensamblador para imprimir en pantalla puede hacer que lo que se imprime apantalla tenga una funcionalidad especifica dentro de la ejecución del programa o para lograr que tenga algún aspecto en especifico.
 
 ### Metodología
 ![code-snapshot](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/49352fdc-688a-4202-8102-5f1e616e92e8)
 
-* En la línea 1 cargamos nuestra macro con el nombre `imprime`
+* En la línea 1 cargamos nuestra macro con el nombre `imprime` junto con la cantidad de parámetros que se van a necesitar.
 * En las líneas 2 y 3 cargamos los mensajes para imprimir a pantalla. 
 * En las líneas 4 y 5 se carga el número del parámetro que se va a utilizar.
 * En la línea 6 mandamos llamar la interrupción del sistema para imprimir, esto dentro del cuerpo de la macro.
 * En la línea 7 utilizamos el `endmacro` para decirle al programa que se ha terminado el cuerpo de nuestra macro.
-* Dentro de nuestra `section .data` de la línea 10 a la 13 declaramos los mensajes que se van a mostrar en pantalla así como la longitud de cada uno de los mensajes.
-* Dentro de nuestra `section .text` declaramos nuestra variable global.
-* En la línea 19 mandamos llamar a nuestra macro con el nombre que le dimos, en este caso "imprime" junto con los dos parámetros que ocupamos que en este caso será lo que este cargado en `msg1` así como su longitud.
-* para finalizar el programa de la línea 21 a la 23 mandamos la interrupción final al sistema.
+* Dentro de nuestra `section .data` en la línea 10 declaramos el texto a imprimir y en la 11 determinamos la longitud del mensaje.
+* En la linea 13 se declara  la variable `código` para el formato que se le va a dar al texto que se imprimirá en pantalla como el color de texto y la posición en que se mostrara en pantalla.
+* En la línea 14 se carga la longitud del mensaje que se guardo en `codigo`
+* En la línea 19 se declara nuestra `section .text` para declara nuestra variable global que se encuentra en la línea 20.
+* De la línea 24 a la 27 se manda a imprimir a pantalla.
+* De la línea 29 a la 31 se menada llamar la interrupción al sistema para terminar el programa.
 
 ### Resultados
 ![Screenshot from 2023-06-06 20-23-25](https://github.com/JIgnacioCF/Lenguaje-de-interfaz/assets/111895507/70592765-4de2-4d90-93ee-b99a3fc9c99b)
 
-como resultado final obtenemos en pantalla el mensaje "Mensaje 1" puesto que en la línea 19 le estamos diciendo que va a imprimir lo que se encuentre cargado en `msg1` así como la longitud del mismo.
+como resultado final obtenemos en pantalla el mensaje "-------texto-------" el cual empieza a imprimirse desde la posición 20 sin embargo en la versión que yo manejo no muestra los colores que se le fueron aplicados. 
 
 ### Análisis
-En esta ocasión, la macro nos sirve para no estar repitiendo la misma estructura de imprimir lo que está en nuestras variables, de esta manera solo se manda llamar a la etiqueta de nuestra macro junto con los dos parámetros que necesitemos para imprimir a pantalla.
-Así mismo, la macro siempre debe cargarse antes de las secciones, por ello, es recomendable codificarlos fuera de la estructura de nuestro programa.
+En la línea 13 se encuentran los códigos para decirle a la pantalla que colores va a imprimir a pantalla, estos deben de ir siempre con un código de escape para después mandarle un color en especifico a la pantalla se le debe poner un numero del 1 al 7 y cada numero representa un color. el "40" nos dice que el 4 indica que modificaremos el fondo y el 0 que va a ser de color negro. "2j" sirve para eliminar todo el texto que ya hemos escrito y el "5;20f" nos dice que dará 5 saltos y se posicionara en la columna 20.
 
 ### Conclusiones
-Creo que fue demasiado entendible cómo podemos utilizar una macro en su forma más sencilla. si bien podemos darle un uso más estructurado a una macro me queda claro que a diferencia de un procedimiento la macro puede ser de mayor utilidad cuando requerimos reducir el tamaño de nuestro código cuando se tiene un bloque de código más grande que se repite. 
+Creo que esta practica cumple con su función de enseñarnos como podemos darle formato al textos que se muestran dentro de la terminal cuando se imprime a pantalla, cabe mencionar que se debe saber como funcionan estos bloques de código para saber que estamos haciendo de otra forma nos obtendremos el resultado deseado.
 
 
